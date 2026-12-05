@@ -1,0 +1,18 @@
+set shell := ["bash", "-c"]
+
+# List available recipes
+default:
+    @just --list
+
+# Compile a day's Zig program: just build day01 part1
+build day="day01" part="part1":
+    mkdir -p zig-out
+    zig build-exe {{day}}/{{part}}.zig -femit-bin=zig-out/{{day}}-{{part}}
+
+# Compile and run a day's Zig program: just run day01 part1
+run day="day01" part="part1":
+    zig run {{day}}/{{part}}.zig
+
+# Remove compiled binaries
+clean:
+    rm -rf zig-out .zig-cache
